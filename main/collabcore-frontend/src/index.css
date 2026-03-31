@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --page-bg: linear-gradient(180deg, #fffaf5 0%, #f8fbff 42%, #fdf6ff 100%);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --surface-border: rgba(236, 201, 214, 0.55);
+  --text-main: #31405d;
+  --text-soft: #6c7590;
+  --accent-primary: #f19bb4;
+  --accent-primary-strong: #ea7b9b;
+  --accent-secondary: #8fcfe1;
+  --accent-tertiary: #b7a4ef;
+  --ring: rgba(241, 155, 180, 0.25);
+  --shadow-soft: 0 24px 60px rgba(183, 164, 239, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, rgba(255, 214, 224, 0.7), transparent 30%),
+    radial-gradient(circle at top right, rgba(205, 236, 245, 0.75), transparent 26%),
+    radial-gradient(circle at bottom center, rgba(237, 217, 255, 0.5), transparent 34%);
+  z-index: -1;
+}
+
+::selection {
+  background: rgba(241, 155, 180, 0.28);
+}
+
+/* Remove default focus outlines */
+button:focus {
+  outline: none;
+}
+
+a:focus {
+  outline: none;
+}
+
+/* Custom animations for blob effect */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Custom slider styling */
+.slider-red::-webkit-slider-thumb {
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #dc2626;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.slider-red::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #dc2626;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.slider-red::-webkit-slider-track {
+  background: #dc2626;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.slider-red::-moz-range-track {
+  background: #dc2626;
+  height: 8px;
+  border-radius: 4px;
+}
+
+/* Custom blue slider styling */
+.slider-blue::-webkit-slider-thumb {
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.slider-blue::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.slider-blue::-webkit-slider-track {
+  background: #3b82f6;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.slider-blue::-moz-range-track {
+  background: #3b82f6;
+  height: 8px;
+  border-radius: 4px;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Enhanced gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-primary-strong) 0%, var(--accent-tertiary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse glow effect */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 22px rgba(241, 155, 180, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(143, 207, 225, 0.42);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Enhanced focus states */
+.focus-enhanced:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
